@@ -1,0 +1,33 @@
+# Scenario record: katki tablosunu her gun yeniden cizer (assets/record.svg)
+name: Scenario record
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # her gun 06:17 (Türkiye saati)
+  workflow_dispatch:         # Actions sekmesinden elle de calistirilabilir
+
+permissions:
+  contents: write            # yalnizca bu repoya assets/record.svg yazmak icin
+
+jobs:
+  ciz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kaydi ciz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/record.py ${{ github.repository_owner }} assets/record.svg
+
+      - name: Degistiyse kaydet
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/record.svg
+          git diff --cached --quiet || git commit -m "Scenario record guncellendi"
+          git push

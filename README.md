@@ -24,6 +24,10 @@ I like building security tools and running them on a real server, not just on my
 | [**ysnemre.com**](https://ysnemre.com/) | My portfolio and blog, self-hosted with its own security hardening. | Django, Nginx, Gunicorn | Live |
 | **eBPF runtime agent** | Watches a Linux system from inside the kernel and raises an alarm on suspicious behaviour. | C, libbpf, eBPF | In progress |
 
+<p align="center">
+  <img src="assets/record.svg" width="100%" alt="Scenario record: contribution activity over the last year, updated daily.">
+</p>
+
 #### Toolbox
 
 ```text

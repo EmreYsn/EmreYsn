@@ -1,6 +1,6 @@
 <!-- A constellation has shown interest in this repository. -->
 
-### Hi, I'm Yasin 👋
+### Hi, I'm Yasin
 
 Cybersecurity and digital forensics enthusiast, final-year Management Information Systems student at Bursa Uludağ University.
 

@@ -21,7 +21,7 @@ jobs:
 
       - name: Kaydi ciz
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            GITHUB_TOKEN: ${{ secrets.PROFIL_TOKEN || secrets.GITHUB_TOKEN }}
         run: python scripts/record.py ${{ github.repository_owner }} assets/record.svg
 
       - name: Degistiyse kaydet
